@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from typing import Mapping, Optional
 
+from auditlog.registry import auditlog
 from django.contrib.auth.models import (
     AbstractBaseUser,
     BaseUserManager,
@@ -78,3 +79,4 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
             ('create_customuser', _('Can create users via admin UI')),
             ('edit_customuser', _('Can edit users via admin UI')),
         ]
+auditlog.register(CustomUser)

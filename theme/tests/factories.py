@@ -1,20 +1,22 @@
 import factory
 
-from admin_portal.registry import MenuItem
+from theme.registry import NavigationMenuItem
 
 # ---------------------------------------------------------------------------
 # Factories
 # ---------------------------------------------------------------------------
 
 
-class MenuItemFactory(factory.Factory):
+class NavigationMenuItemFactory(factory.Factory):
     """
-    Factory for MenuItem — uses factory.Factory (not DjangoModelFactory)
-    because MenuItem is a plain dataclass with no database backing.
+    Factory for NavigationMenuItem — uses factory.Factory
+    (not DjangoModelFactory)
+    because NavigationMenuItem is a plain dataclass with no database
+    backing.
     """
 
     class Meta:
-        model = MenuItem
+        model = NavigationMenuItem
 
     label = factory.Sequence(lambda n: f"Menu Item {n}")
     url_name = factory.Sequence(lambda n: f"app:view_{n}")
@@ -24,14 +26,14 @@ class MenuItemFactory(factory.Factory):
     order = factory.Sequence(lambda n: n * 10)
 
 
-class ProtectedMenuItemFactory(MenuItemFactory):
-    """A MenuItem that requires a specific permission."""
+class ProtectedMenuItemFactory(NavigationMenuItemFactory):
+    """A Navigation MenuItem that requires a specific permission."""
 
     permission = 'accounts.view_customuser'
 
 
-class PrivilegedMenuItemFactory(MenuItemFactory):
-    """A MenuItem that requires step-up authentication."""
+class PrivilegedMenuItemFactory(NavigationMenuItemFactory):
+    """A Navigation MenuItem that requires step-up authentication."""
 
     requires_privilege = True
 

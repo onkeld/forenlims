@@ -58,7 +58,7 @@ class AdminUserCreateView(LoginRequiredMixin, PermissionRequiredMixin, View):
             reset_form = ResetPasswordForm(data={'email': user.email})
             if reset_form.is_valid():
                 reset_form.save(request)
-            return redirect('admin_portal:accounts_admin:admin_user_list')
+            return redirect('accounts_admin:admin_user_list')
         return render(request, self.template_name, {'form': form})
 
 class AdminUserEditView(LoginRequiredMixin, PermissionRequiredMixin, View):
@@ -87,7 +87,7 @@ class AdminUserEditView(LoginRequiredMixin, PermissionRequiredMixin, View):
                 email=new_email
             )
             messages.success(request, _('User successfully updated.'))
-            return redirect('admin_portal:accounts_admin:admin_user_edit',
+            return redirect('accounts_admin:admin_user_edit',
                             pk=user.pk)
         return render(request, self.template_name, {'form': form})
 
@@ -106,4 +106,4 @@ class AdminUserDeactivateView(LoginRequiredMixin,
         user.save()
         status = _('activated') if user.is_active else _('deactivated')
         messages.success(request, _( f'User successfully {status}.') )
-        return redirect('admin_portal:accounts_admin:admin_user_list')
+        return redirect('accounts_admin:admin_user_list')

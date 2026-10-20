@@ -95,14 +95,17 @@
                             </div>
                         </a>
                     </div>
-                    {# ── Navigation items (populated by admin_menu registry) ── #}
+                    {# ── Navigation items (populated by navigation_menu registry) ── #}
                     <ul class="flex-1 py-4 space-y-1">
                         {% block sidebar_nav %}
-                            {% for item in admin_menu_items %}
-                                <li>
-                                    <a href="{% url item.url_name %}"
-                                       class="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-base-300">{{ item.label }}</a>
-                                </li>
+                            {% for section, items in navigation_menu_items.items %}
+                                <li class="menu-title text-sm uppercase text-base-content/50">{{ section }}</li>
+                                {% for item in items %}
+                                    <li>
+                                        <a href="{% url item.url_name %}"
+                                           class="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-base-300">{{ item.label }}</a>
+                                    </li>
+                                {% endfor %}
                             {% endfor %}
                         {% endblock sidebar_nav %}
                     </ul>

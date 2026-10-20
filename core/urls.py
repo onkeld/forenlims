@@ -14,13 +14,14 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-
 from django.urls import include, path
+from django.views.generic import RedirectView
 
 urlpatterns = [
     path('i18n/', include('django.conf.urls.i18n')),  # Language switching
     path('', include('pages.urls')),
     path('accounts/', include('allauth.urls')),
-    path('accounts/', include('accounts.urls', namespace='accounts')),
-    path('admin/', include('admin_portal.urls', namespace='admin_portal')),
+    path('accounts/', include('accounts.urls', namespace='profile')),
+    path('admin/accounts/', include('accounts.admin_urls')),
+    path('admin/', RedirectView.as_view(url='/')),
 ]

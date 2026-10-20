@@ -210,6 +210,7 @@ CID_CONCATENATE_IDS = True
 CID_HEADER = 'HTTP_X_CORRELATION_ID'
 CID_RESPONSE_HEADER = 'X-Correlation-ID'
 CID_SQL_COMMENTER_ENABLE = True
+AUDITLOG_CID_GETTER = 'cid.locals.get_cid'
 
 # ============================================
 # Logging Configuration with CID

@@ -146,7 +146,7 @@ class TestUserListContent:
         admin = SuperUserFactory()
         client.force_login(admin)
         response = client.get(admin_user_list_url())
-        assert 'accounts/admin/user_list.html' in [
+        assert 'admin/user_list.html' in [
             t.name for t in response.templates
         ]
 # ---------------------------------------------------------------------------

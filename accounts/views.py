@@ -16,13 +16,13 @@ class UserProfileView(LoginRequiredMixin, DetailView):
     """Display User Profile Details. Requires Login."""
 
     model = CustomUser
-    template_name = 'accounts/user_profile.html'
+    template_name = 'user_profile.html'
     context_object_name = 'user'
 
 class UserEditView(LoginRequiredMixin, View):
     """Edit your own user profile."""
 
-    template_name = 'accounts/user_edit.html'
+    template_name = 'user_edit.html'
 
     def get(
         self, request: HttpRequest, *args: object, **kwargs: object

@@ -22,7 +22,7 @@ class AdminUserListView(LoginRequiredMixin, PermissionRequiredMixin, ListView):
     """List all users. Requires accounts.view_customuser permission."""
 
     model = CustomUser
-    template_name = 'accounts/admin/user_list.html'
+    template_name = 'admin/user_list.html'
     context_object_name = 'users'
     permission_required = 'accounts.view_customuser'
     ordering = ('email',)
@@ -32,7 +32,7 @@ class AdminUserCreateView(LoginRequiredMixin, PermissionRequiredMixin, View):
     """Create a new user. Requires accounts.create_customuser permission."""
 
     permission_required = 'accounts.create_customuser'
-    template_name = 'accounts/admin/user_create.html'
+    template_name = 'admin/user_create.html'
 
     def get(
         self, request: HttpRequest, *args: object, **kwargs: object
@@ -65,7 +65,7 @@ class AdminUserEditView(LoginRequiredMixin, PermissionRequiredMixin, View):
     """Edit an existing user. Requires accounts.edit_customuser permission."""
 
     permission_required = 'accounts.edit_customuser'
-    template_name = 'accounts/admin/user_edit.html'
+    template_name = 'admin/user_edit.html'
 
     def get(
         self, request: HttpRequest, *args: object, **kwargs: object

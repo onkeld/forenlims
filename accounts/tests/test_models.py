@@ -1,4 +1,5 @@
 import pytest
+from django.core.exceptions import FieldDoesNotExist
 from django.db import IntegrityError
 
 from accounts.models import CustomUser
@@ -95,9 +96,24 @@ class TestCustomUserModel:
         """USERNAME_FIELD should be email."""
         assert CustomUser.USERNAME_FIELD == 'email'
 
-    def test_user_required_fields_is_empty(self) -> None:
-        """REQUIRED_FIELDS should be empty (only email needed)."""
-        assert CustomUser.REQUIRED_FIELDS == []
+    def test_required_fields_is_non_empty(self) -> None:
+        """REQUIRED_FIELDS should be declared (beyond USERNAME_FIELD)."""
+        assert CustomUser.REQUIRED_FIELDS
+        assert CustomUser.USERNAME_FIELD not in CustomUser.REQUIRED_FIELDS
+
+    def test_required_fields_are_real_model_fields(self) -> None:
+        """Every REQUIRED_FIELDS entry must be a concrete field on the
+        model."""
+
+        for field_name in CustomUser.REQUIRED_FIELDS:
+            try:
+                field = CustomUser._meta.get_field(field_name)
+            except FieldDoesNotExist:
+                pytest.fail(
+                    f"REQUIRED_FIELDS contains '{field_name}', "
+                    'which is not a field on CustomUser'
+                )
+            assert field.concrete, f"'{field_name}' is not a concrete field"
 
     def test_password_is_hashed(self) -> None:
         """Password should be stored hashed, not in plaintext."""

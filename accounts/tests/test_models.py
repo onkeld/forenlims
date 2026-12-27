@@ -88,9 +88,9 @@ class TestCustomUserModel:
 
     def test_email_must_be_unique(self) -> None:
         """Duplicate emails should raise IntegrityError."""
-        CustomUserFactory(email='duplicate@example.com')
+        CustomUser.objects.create_user(email='duplicate@example.com')
         with pytest.raises(IntegrityError):
-            CustomUserFactory(email='duplicate@example.com')
+            CustomUser.objects.create_user(email='duplicate@example.com')
 
     def test_user_has_username_field_set_to_email(self) -> None:
         """USERNAME_FIELD should be email."""

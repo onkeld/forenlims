@@ -121,6 +121,7 @@ class TestCorrelationIDConfiguration:
         """Verify SQL commenter is enabled."""
         assert settings.CID_SQL_COMMENTER_ENABLE is True
 
+
 """
 Tests for CID Concatenation functionality.
 
@@ -130,46 +131,39 @@ internally generated CIDs when CID_CONCATENATE_IDS is enabled.
 
 @pytest.mark.django_db
 class TestCIDConcatenation:
-  """Test CID concatenation with external systems."""
 
-  def test_external_cid_is_concatenated_with_internal(
-    self, client: Client
-  ) -> None:
-    """External CID is concatenated with generated CID."""
-    external_cid = 'external-lab-abc123'
+    """Test CID concatenation with external systems."""
+    def test_external_cid_is_concatenated_with_internal(
+          self, client: Client
+    ) -> None:
+        """External CID is concatenated with generated CID."""
+        external_cid = 'external-lab-abc123'
 
-    response = client.get('/', HTTP_X_CORRELATION_ID=external_cid)
+        response = client.get('/', HTTP_X_CORRELATION_ID=external_cid)
+        response_cid = response['X-Correlation-ID']
+        # Should show concatenation if working
+        # With CID_CONCATENATE_IDS=True, response should contain:
+        # "external-lab-abc123, <generated-uuid>"
+        assert external_cid in response_cid, (
+            "Expected external CID '{}' in response CID '{}'".format(
+                external_cid,
+                response_cid,
+            )
+        )
 
-    # Debug: Check if header is in request META
-    print(f"Request META keys: {list(response.wsgi_request.META.keys())}")
-    print(f"X-Correlation-ID header: {
-        response.wsgi_request.META.get('HTTP_X_CORRELATION_ID')
-        }")
-
-    response_cid = response['X-Correlation-ID']
-    print(f"Response CID: {response_cid}")
-    # Should show concatenation if working
-    # With CID_CONCATENATE_IDS=True, response should contain:
-    # "external-lab-abc123, <generated-uuid>"
-    assert external_cid in response_cid, (
-        "Expected external CID '{}' in response CID '{}'".format(
-            external_cid,
-            response_cid,
+    # Should be concatenated with comma
+        assert ',' in response_cid, (
+            'Expected concatenation with comma: {}'.format(
+            response_cid
         )
     )
-    # Should be concatenated with comma
-    assert ',' in response_cid, (
-    'Expected concatenation with comma: {}'.format(
-      response_cid
-    )
-)
 
-    # Format: "external-cid, internal-cid"
-    parts = [p.strip() for p in response_cid.split(',')]
-    assert len(parts) == 2, f"Expected 2 CIDs, got {len(parts)}: {parts}"
-    msg = f"First CID should be external: {parts[0]}"
-    assert parts[0] == external_cid, msg
-    assert len(parts[1]) == 36, f"Second CID should be UUID4: {parts[1]}"
+        # Format: "external-cid, internal-cid"
+        parts = [p.strip() for p in response_cid.split(',')]
+        assert len(parts) == 2, f"Expected 2 CIDs, got {len(parts)}: {parts}"
+        msg = f"First CID should be external: {parts[0]}"
+        assert parts[0] == external_cid, msg
+        assert len(parts[1]) == 36, f"Second CID should be UUID4: {parts[1]}"
 
     def test_no_external_cid_generates_only_internal(
         self, client: Client

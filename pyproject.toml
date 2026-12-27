@@ -61,3 +61,20 @@ profile="django"
 [tool.poetry.scripts]
 lint-check = "scripts.check:main"
 lint-fix = "scripts.fix:main"
+
+[tool.pytest]
+minversion = "9.0"
+DJANGO_SETTINGS_MODULE = "core.settings"
+python_files = ["tests.py", "test_*.py", "*_tests.py"]
+addopts = [
+  "--reuse-db",
+  "--strict-markers",
+  "--cov",
+  "--cov-report=term-missing",
+  "--cov-report=xml",
+]
+
+[tool.coverage.run]
+source = ["."]
+omit = ["*/tests/*", "tests/*", "*/migrations/*", "scripts/*",
+        "manage.py", "core/asgi.py", "core/wsgi.py"]

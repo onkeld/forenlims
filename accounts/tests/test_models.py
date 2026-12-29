@@ -1,5 +1,5 @@
 import pytest
-from django.core.exceptions import FieldDoesNotExist
+from django.core.exceptions import FieldDoesNotExist, ValidationError
 from django.db import IntegrityError
 
 from accounts.models import CustomUser
@@ -76,7 +76,6 @@ class TestCustomUserManager:
         assert admin.first_name == 'Admin'
         assert admin.last_name == 'User'
 
-
 @pytest.mark.django_db
 class TestCustomUserModel:
     """Test CustomUser model behavior."""
@@ -115,6 +114,25 @@ class TestCustomUserModel:
                 )
             assert field.concrete, f"'{field_name}' is not a concrete field"
 
+    def test_empty_names_are_invalid(self) -> None:
+        """The name fields first_name and last_name must not be empty."""
+        user = CustomUser(email='a@example.com', first_name='', last_name='')
+        user.set_password('somepassword')
+        with pytest.raises(ValidationError) as exc:
+            user.full_clean()
+        assert 'first_name' in exc.value.message_dict
+        assert 'last_name' in exc.value.message_dict
+
+    def test_valid_names_pass_validation(self) -> None:
+        """Non-empty name fields first_name and last_name pass validation."""
+        user = CustomUser(
+            email='b@example.com',
+            first_name='John',
+            last_name='Doe'
+            )
+        user.set_password('somepassword')
+        user.full_clean()
+
     def test_password_is_hashed(self) -> None:
         """Password should be stored hashed, not in plaintext."""
         user = CustomUserFactory(password='mypassword123')
@@ -130,7 +148,6 @@ class TestCustomUserModel:
         """User should have date_joined set automatically."""
         user = CustomUserFactory()
         assert user.date_joined is not None
-
 
 @pytest.mark.django_db
 class TestUserFactories:

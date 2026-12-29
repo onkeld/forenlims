@@ -48,8 +48,8 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
     """Custom user model for Forensic Lab Management."""
 
     email = models.EmailField(unique=True)
-    first_name = models.CharField(max_length=150, blank=True)
-    last_name = models.CharField(max_length=150, blank=True)
+    first_name = models.CharField(max_length=150, blank=False)
+    last_name = models.CharField(max_length=150, blank=False)
     is_active = models.BooleanField(default=True)
     # Grants access to Django admin
     is_staff = models.BooleanField(default=False)

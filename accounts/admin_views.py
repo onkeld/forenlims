@@ -9,7 +9,6 @@ from django.contrib.auth.mixins import (
 )
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
-from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django.views import View
 from django.views.generic import ListView
@@ -47,7 +46,6 @@ class AdminUserCreateView(LoginRequiredMixin, PermissionRequiredMixin, View):
         if form.is_valid():
             user = form.save(commit=False)
             user.password = make_password(None)
-            user.last_login = timezone.now()
             user.save()
             EmailAddress.objects.create(
                 user=user,
